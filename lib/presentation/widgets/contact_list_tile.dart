@@ -38,28 +38,24 @@ class ContactListTile extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Expanded(
-                          child: Text(
-                            contact.fullName,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                        if (contact.syncStatus != SyncStatus.synced) ...[
-                          const SizedBox(width: 8),
-                          SyncStatusBadge(
-                            status: contact.syncStatus,
-                            compact: true,
-                          ),
-                        ],
-                      ],
+                    Text(
+                      contact.fullName,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
+                    if (contact.syncStatus != SyncStatus.synced) ...[
+                      const SizedBox(height: 4),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: SyncStatusBadge(
+                          status: contact.syncStatus,
+                          compact: true,
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 4),
                     Row(
                       children: [
