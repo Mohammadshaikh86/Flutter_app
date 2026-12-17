@@ -94,3 +94,8 @@ final retryFailedSyncsUseCaseProvider =
     Provider<RetryFailedSyncsUseCase>((ref) {
   return RetryFailedSyncsUseCase(ref.watch(contactsRepositoryProvider));
 });
+
+final refreshContactDetailUseCaseProvider =
+    Provider<RefreshContactDetailUseCase>((ref) {
+  return RefreshContactDetailUseCase(ref.watch(contactsRepositoryProvider));
+});

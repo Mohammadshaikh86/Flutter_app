@@ -90,3 +90,10 @@ class RetryFailedSyncsUseCase {
 
   Future<void> call() => _repository.retryFailedSyncs();
 }
+
+class RefreshContactDetailUseCase {
+  const RefreshContactDetailUseCase(this._repository);
+  final ContactsRepository _repository;
+
+  Future<void> call(String localId) => _repository.refreshContactDetail(localId);
+}
