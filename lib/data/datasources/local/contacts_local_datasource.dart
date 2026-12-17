@@ -512,7 +512,7 @@ class ContactsLocalDataSourceImpl implements ContactsLocalDataSource {
       final values = <String, Object?>{
         'sync_status': SyncStatus.synced.name,
         'last_sync_error': null,
-        if (safeRemoteId != null) 'remote_id': safeRemoteId,
+        'remote_id': ?safeRemoteId,
       };
 
       await txn.update(

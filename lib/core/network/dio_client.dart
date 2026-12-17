@@ -33,6 +33,7 @@ class DioClient {
         case DioExceptionType.connectionTimeout:
         case DioExceptionType.sendTimeout:
         case DioExceptionType.receiveTimeout:
+        case DioExceptionType.transformTimeout:
           return const TimeoutFailure();
         case DioExceptionType.connectionError:
           return const OfflineFailure(
